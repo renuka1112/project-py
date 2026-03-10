@@ -1,0 +1,69 @@
+{% extends "index_logged_in.html" %}
+
+{% block dashboard_content %}
+<div class="client-dashboard-content">
+    <h2>Welcome, {{ current_user.first_name }}!</h2>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.upcoming_bookings }}</div>
+                <div class="stat-label">Upcoming Bookings</div>
+            </div>
+        </div>
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">✓</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.completed_bookings }}</div>
+                <div class="stat-label">Completed Bookings</div>
+            </div>
+        </div>
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">💵</div>
+            <div class="stat-info">
+                <div class="stat-number">${{ "%.2f"|format(stats.total_spent) }}</div>
+                <div class="stat-label">Total Spent</div>
+            </div>
+        </div>
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">📸</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.total_bookings }}</div>
+                <div class="stat-label">Total Bookings</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upcoming Bookings -->
+    <div class="dashboard-section">
+        <h3>Your Upcoming Bookings</h3>
+        {% if upcoming_bookings %}
+            <div class="bookings-preview">
+                {% for booking in upcoming_bookings %}
+                    <div class="booking-preview-card">
+                        <div class="preview-header">
+                            <h4>{{ booking.event_type }}</h4>
+                            <span class="badge">{{ booking.status }}</span>
+                        </div>
+                        <p><strong>Photographer:</strong> {{ booking.photographer.user.full_name }}</p>
+                        <p><strong>Date:</strong> {{ booking.event_date.strftime('%B %d, %Y') }}</p>
+                        <a href="{{ url_for('booking.view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-primary">View</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No upcoming bookings. <a href="{{ url_for('photographer.list_photographers') }}">Browse photographers</a></p>
+        {% endif %}
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dashboard-section quick-actions">
+        <h3>Quick Actions</h3>
+        <a href="{{ url_for('photographer.list_photographers') }}" class="btn btn-primary">Browse Photographers</a>
+        <a href="{{ url_for('booking.my_bookings') }}" class="btn btn-primary">View All Bookings</a>
+        <a href="{{ url_for('dashboard.settings') }}" class="btn btn-primary">Edit Settings</a>
+    </div>
+</div>
+{% endblock %}

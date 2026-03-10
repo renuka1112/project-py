@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="hero vintage-hero" style="background: linear-gradient(135deg, #8b7355 0%, #a0826d 100%); padding: 60px 0;">
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome Back!</h1>
+        <p class="hero-subtitle">Your dashboard is ready to help you manage bookings</p>
+    </div>
+</div>
+
+<div class="container dashboard-container">
+    <div class="dashboard-nav">
+        {% if current_user.is_photographer %}
+            <a href="{{ url_for('dashboard.photographer_dashboard') }}" class="nav-item active">📊 Dashboard</a>
+            <a href="{{ url_for('photographer.setup_profile') }}" class="nav-item">👤 My Profile</a>
+        {% else %}
+            <a href="{{ url_for('dashboard.client_dashboard') }}" class="nav-item active">📊 My Dashboard</a>
+            <a href="{{ url_for('booking.my_bookings') }}" class="nav-item">📅 My Bookings</a>
+        {% endif %}
+        <a href="{{ url_for('dashboard.settings') }}" class="nav-item">⚙️ Settings</a>
+    </div>
+
+    <div class="dashboard-content">
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

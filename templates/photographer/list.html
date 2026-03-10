@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Browse Photographers - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="photographer-list-container">
+    <div class="container">
+        <h1 class="page-title">Find Your Perfect Photographer</h1>
+
+        <!-- Search and Filter Section -->
+        <div class="search-filters vintage-filters">
+            <form method="GET" class="search-form">
+                <div class="filter-group">
+                    <input type="text" name="search" placeholder="Search by name or bio..." 
+                           value="{{ search_query }}" class="form-control">
+                </div>
+
+                <div class="filter-group">
+                    <select name="specialization" class="form-control">
+                        <option value="">All Specializations</option>
+                        {% for spec in specializations %}
+                            <option value="{{ spec }}" {% if current_specialization == spec %}selected{% endif %}>
+                                {{ spec }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Search</button>
+                <a href="{{ url_for('photographer.list_photographers') }}" class="btn btn-secondary">Clear Filters</a>
+            </form>
+        </div>
+
+        <!-- Photographers Grid -->
+        <div class="photographers-grid">
+            {% if photographers.items %}
+                {% for photographer in photographers.items %}
+                    {% include "components/photographer_card.html" %}
+                {% endfor %}
+            {% else %}
+                <div class="no-results">
+                    <p>No photographers found matching your criteria.</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Pagination -->
+        {% if photographers.pages > 1 %}
+            <div class="pagination">
+                {% if photographers.has_prev %}
+                    <a href="{{ url_for('photographer.list_photographers', page=photographers.prev_num, 
+                                         specialization=current_specialization, search=search_query) }}" 
+                       class="btn btn-outline">← Previous</a>
+                {% endif %}
+
+                {% for page_num in photographers.iter_pages() %}
+                    {% if page_num %}
+                        {% if page_num == photographers.page %}
+                            <span class="page-number active">{{ page_num }}</span>
+                        {% else %}
+                            <a href="{{ url_for('photographer.list_photographers', page=page_num,
+                                               specialization=current_specialization, search=search_query) }}" 
+                               class="page-number">{{ page_num }}</a>
+                        {% endif %}
+                    {% else %}
+                        <span class="page-number disabled">...</span>
+                    {% endif %}
+                {% endfor %}
+
+                {% if photographers.has_next %}
+                    <a href="{{ url_for('photographer.list_photographers', page=photographers.next_num,
+                                         specialization=current_specialization, search=search_query) }}" 
+                       class="btn btn-outline">Next →</a>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

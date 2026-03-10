@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Packages - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <h1>Manage Your Photography Packages</h1>
+
+    <!-- Add New Package Form -->
+    <div class="form-card vintage-card" style="margin-bottom: 40px;">
+        <h2>Create New Package</h2>
+        
+        <form method="POST" class="package-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Package Name</label>
+                    <input type="text" id="name" name="name" class="form-control" 
+                           placeholder="e.g., Basic Wedding Package" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="price">Price ($)</label>
+                    <input type="number" id="price" name="price" class="form-control" 
+                           step="0.01" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="duration_hours">Duration (Hours)</label>
+                    <input type="number" id="duration_hours" name="duration_hours" class="form-control" 
+                           min="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="included_photos">Number of Photos Included</label>
+                    <input type="number" id="included_photos" name="included_photos" class="form-control" 
+                           min="0">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Package Description</label>
+                <textarea id="description" name="description" class="form-control" rows="4"
+                          placeholder="Describe what's included in this package"></textarea>
+            </div>
+
+            <div class="form-group form-check">
+                <input type="checkbox" id="includes_editing" name="includes_editing" class="form-check-input" checked>
+                <label for="includes_editing" class="form-check-label">Includes Professional Editing</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Create Package</button>
+        </form>
+    </div>
+
+    <!-- Existing Packages -->
+    {% if packages %}
+        <div class="packages-list">
+            <h2>Your Packages</h2>
+            {% for package in packages %}
+                <div class="package-item vintage-card">
+                    <h3>{{ package.name }}</h3>
+                    <p>{{ package.description }}</p>
+                    
+                    <div class="package-specs">
+                        <span class="badge">Price: ${{ "%.2f"|format(package.price) }}</span>
+                        <span class="badge">Duration: {{ package.duration_hours }}h</span>
+                        {% if package.included_photos %}
+                            <span class="badge">Photos: {{ package.included_photos }}</span>
+                        {% endif %}
+                        {% if package.includes_editing %}
+                            <span class="badge">Editing: Included</span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-results">
+            <p>You haven't created any packages yet. Create your first package above!</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

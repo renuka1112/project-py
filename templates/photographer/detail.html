@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ photographer.user.full_name }} - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="photographer-detail-container">
+    <div class="container">
+        <div class="photographer-header vintage-card">
+            <div class="photographer-info">
+                <h1>{{ photographer.user.full_name }}</h1>
+                <p class="specialization-badge">{{ photographer.specialization }}</p>
+                
+                <div class="photographer-stats">
+                    <div class="stat">
+                        <strong>{{ photographer.years_experience }}</strong>
+                        <span>Years Experience</span>
+                    </div>
+                    <div class="stat">
+                        <strong>⭐ {{ photographer.rating }}</strong>
+                        <span>Rating</span>
+                    </div>
+                    <div class="stat">
+                        <strong>{{ photographer.total_bookings }}</strong>
+                        <span>Bookings</span>
+                    </div>
+                    <div class="stat">
+                        <strong>${{ "%.2f"|format(photographer.hourly_rate) }}</strong>
+                        <span>Hourly Rate</span>
+                    </div>
+                </div>
+
+                <div class="photographer-bio">
+                    <h3>About</h3>
+                    <p>{{ photographer.bio or 'No bio available' }}</p>
+                </div>
+
+                <div class="photographer-contact">
+                    <p><strong>Email:</strong> {{ photographer.user.email }}</p>
+                    {% if photographer.user.phone %}
+                        <p><strong>Phone:</strong> {{ photographer.user.phone }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages Section -->
+        {% if packages %}
+            <div class="packages-section">
+                <h2>Available Packages</h2>
+                <div class="packages-grid">
+                    {% for package in packages %}
+                        <div class="package-card vintage-package-card">
+                            <h3>{{ package.name }}</h3>
+                            <p class="package-description">{{ package.description }}</p>
+                            
+                            <div class="package-details">
+                                <p><strong>Price:</strong> ${{ "%.2f"|format(package.price) }}</p>
+                                <p><strong>Duration:</strong> {{ package.duration_hours }} hours</p>
+                                {% if package.included_photos %}
+                                    <p><strong>Photos Included:</strong> {{ package.included_photos }}</p>
+                                {% endif %}
+                                {% if package.includes_editing %}
+                                    <p><strong>Editing:</strong> ✓ Included</p>
+                                {% endif %}
+                            </div>
+
+                            {% if current_user.is_authenticated and not current_user.is_photographer %}
+                                <a href="{{ url_for('booking.create_booking', photographer_id=photographer.id) }}" 
+                                   class="btn btn-primary btn-block">Book This Package</a>
+                            {% elif not current_user.is_authenticated %}
+                                <a href="{{ url_for('auth.login', next=request.url) }}" 
+                                   class="btn btn-primary btn-block">Login to Book</a>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% else %}
+            <div class="no-packages">
+                <p>This photographer hasn't added any packages yet.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

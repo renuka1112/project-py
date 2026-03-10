@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Create Booking - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="booking-form-container">
+        <h1>Book {{ photographer.user.full_name }}</h1>
+        <p class="photographer-info">{{ photographer.specialization }} Photographer - ${{ "%.2f"|format(photographer.hourly_rate) }}/hour</p>
+
+        <form method="POST" class="booking-form vintage-card">
+            <div class="form-group">
+                <label for="package_id">Select a Package *</label>
+                <select id="package_id" name="package_id" class="form-control" required>
+                    <option value="">-- Choose a Package --</option>
+                    {% for package in packages %}
+                        <option value="{{ package.id }}">
+                            {{ package.name }} - ${{ "%.2f"|format(package.price) }} ({{ package.duration_hours }}h)
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="event_type">Event Type *</label>
+                    <select id="event_type" name="event_type" class="form-control" required>
+                        <option value="">-- Select Event Type --</option>
+                        <option value="Wedding">Wedding</option>
+                        <option value="Engagement">Engagement</option>
+                        <option value="Birthday">Birthday</option>
+                        <option value="Anniversary">Anniversary</option>
+                        <option value="Graduation">Graduation</option>
+                        <option value="Corporate">Corporate Event</option>
+                        <option value="Family">Family Portrait</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="event_date">Event Date & Time *</label>
+                    <input type="datetime-local" id="event_date" name="event_date" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="event_location">Event Location *</label>
+                <input type="text" id="event_location" name="event_location" class="form-control" 
+                       placeholder="Address or venue name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event_description">Event Description</label>
+                <textarea id="event_description" name="event_description" class="form-control" rows="4"
+                          placeholder="Tell us more about your event (e.g., theme, style preferences, special requests)"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Additional Notes</label>
+                <textarea id="notes" name="notes" class="form-control" rows="3"
+                          placeholder="Any other information for the photographer"></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-lg">Submit Booking Request</button>
+                <a href="{{ url_for('photographer.view_photographer', photographer_id=photographer.id) }}" 
+                   class="btn btn-secondary btn-lg">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "index_logged_in.html" %}
+
+{% block dashboard_content %}
+<div class="photographer-dashboard-content">
+    <h2>Welcome, {{ photographer.user.first_name }}!</h2>
+
+    <!-- Statistics -->
+    <div class="stats-grid">
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.pending_bookings }}</div>
+                <div class="stat-label">Pending Requests</div>
+            </div>
+        </div>
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">✓</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.confirmed_bookings }}</div>
+                <div class="stat-label">Confirmed Bookings</div>
+            </div>
+        </div>
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <div class="stat-number">${{ "%.2f"|format(stats.total_revenue) }}</div>
+                <div class="stat-label">Total Revenue</div>
+            </div>
+        </div>
+        <div class="stat-card vintage-stat">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+                <div class="stat-number">{{ stats.average_rating }}</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pending Bookings -->
+    {% if pending_bookings %}
+        <div class="dashboard-section attention">
+            <h3>⚠️ Pending Booking Requests</h3>
+            <div class="bookings-preview">
+                {% for booking in pending_bookings %}
+                    <div class="booking-preview-card pending">
+                        <div class="preview-header">
+                            <h4>{{ booking.event_type }} - {{ booking.event_date.strftime('%b %d, %Y') }}</h4>
+                        </div>
+                        <p><strong>Client:</strong> {{ booking.client.full_name }}</p>
+                        <p><strong>Package:</strong> {{ booking.package.name }}</p>
+                        <p><strong>Price:</strong> ${{ "%.2f"|format(booking.total_price) }}</p>
+                        <a href="{{ url_for('booking.view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-primary">Review & Respond</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Confirmed Bookings -->
+    {% if confirmed_bookings %}
+        <div class="dashboard-section">
+            <h3>Upcoming Confirmed Bookings</h3>
+            <div class="bookings-preview">
+                {% for booking in confirmed_bookings %}
+                    <div class="booking-preview-card">
+                        <div class="preview-header">
+                            <h4>{{ booking.event_type }}</h4>
+                            <span class="badge confirmed">CONFIRMED</span>
+                        </div>
+                        <p><strong>Client:</strong> {{ booking.client.full_name }}</p>
+                        <p><strong>Date:</strong> {{ booking.event_date.strftime('%B %d, %Y at %I:%M %p') }}</p>
+                        <p><strong>Location:</strong> {{ booking.event_location }}</p>
+                        <a href="{{ url_for('booking.view_booking', booking_id=booking.id) }}" class="btn btn-sm btn-primary">View Details</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Profile Status -->
+    <div class="dashboard-section profile-status">
+        <h3>Your Profile Status</h3>
+        <div class="profile-status-card">
+            <p><strong>Specialization:</strong> {{ photographer.specialization }}</p>
+            <p><strong>Hourly Rate:</strong> ${{ "%.2f"|format(photographer.hourly_rate) }}</p>
+            <p><strong>Years Experience:</strong> {{ photographer.years_experience }}</p>
+            <p><strong>Total Bookings:</strong> {{ stats.total_bookings }}</p>
+            <p><strong>Packages:</strong> {{ stats.total_packages }}</p>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dashboard-section quick-actions">
+        <h3>Quick Actions</h3>
+        <a href="{{ url_for('photographer.manage_packages', photographer_id=photographer.id) }}" class="btn btn-primary">Manage Packages</a>
+        <a href="{{ url_for('booking.my_bookings') }}" class="btn btn-primary">View All Bookings</a>
+        <a href="{{ url_for('photographer.setup_profile') }}" class="btn btn-primary">Edit Profile</a>
+    </div>
+</div>
+{% endblock %}

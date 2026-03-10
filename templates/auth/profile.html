@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="profile-card vintage-card">
+        <h1>Your Profile</h1>
+        
+        <div class="profile-info">
+            <div class="profile-field">
+                <label>Name:</label>
+                <p>{{ current_user.full_name }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Email:</label>
+                <p>{{ current_user.email }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Username:</label>
+                <p>{{ current_user.username }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Account Type:</label>
+                <p>{{ 'Photographer' if current_user.is_photographer else 'Client' }}</p>
+            </div>
+            <div class="profile-field">
+                <label>Member Since:</label>
+                <p>{{ current_user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+        </div>
+
+        <a href="{{ url_for('dashboard.settings') }}" class="btn btn-primary">Edit Profile</a>
+    </div>
+</div>
+{% endblock %}

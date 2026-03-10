@@ -1,0 +1,23 @@
+<!-- Photographer Card Component -->
+<div class="photographer-card vintage-card">
+    <div class="photographer-card-image">
+        <div class="image-placeholder">📷</div>
+    </div>
+    <div class="photographer-card-content">
+        <h3>{{ photographer.user.full_name }}</h3>
+        <p class="specialization">{{ photographer.specialization }}</p>
+        <p class="bio">{{ photographer.bio[:100] if photographer.bio else 'Professional Photographer' }}...</p>
+        
+        <div class="photographer-card-stats">
+            <span>⭐ {{ photographer.rating }} Rating</span>
+            <span>📅 {{ photographer.total_bookings }} Bookings</span>
+        </div>
+
+        <div class="photographer-card-rate">
+            <span class="rate">${{ "%.0f"|format(photographer.hourly_rate) }}/hr</span>
+        </div>
+
+        <a href="{{ url_for('photographer.view_photographer', photographer_id=photographer.id) }}" 
+           class="btn btn-primary btn-block">View Profile</a>
+    </div>
+</div>

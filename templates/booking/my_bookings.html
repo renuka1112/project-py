@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}My Bookings - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <h1>My Bookings</h1>
+
+    {% if upcoming or past %}
+        {% if upcoming %}
+            <div class="bookings-section">
+                <h2>Upcoming Bookings</h2>
+                <div class="bookings-list">
+                    {% for booking in upcoming %}
+                        <div class="booking-item vintage-card">
+                            <div class="booking-item-header">
+                                <h3>{{ booking.event_type }} - {{ booking.event_date.strftime('%B %d, %Y') }}</h3>
+                                <span class="status-badge {{ booking.status }}">{{ booking.status.upper() }}</span>
+                            </div>
+                            <p><strong>Photographer:</strong> {{ booking.photographer.user.full_name }}</p>
+                            <p><strong>Location:</strong> {{ booking.event_location }}</p>
+                            <p><strong>Package:</strong> {{ booking.package.name }}</p>
+                            <p class="booking-price">Total: ${{ "%.2f"|format(booking.total_price) }}</p>
+                            <a href="{{ url_for('booking.view_booking', booking_id=booking.id) }}" class="btn btn-primary">View Details</a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        {% if past %}
+            <div class="bookings-section">
+                <h2>Past Bookings</h2>
+                <div class="bookings-list">
+                    {% for booking in past %}
+                        <div class="booking-item vintage-card">
+                            <div class="booking-item-header">
+                                <h3>{{ booking.event_type }} - {{ booking.event_date.strftime('%B %d, %Y') }}</h3>
+                                <span class="status-badge completed">COMPLETED</span>
+                            </div>
+                            <p><strong>Photographer:</strong> {{ booking.photographer.user.full_name }}</p>
+                            <p><strong>Location:</strong> {{ booking.event_location }}</p>
+                            <p><strong>Package:</strong> {{ booking.package.name }}</p>
+                            <p class="booking-price">Total: ${{ "%.2f"|format(booking.total_price) }}</p>
+                            <a href="{{ url_for('booking.view_booking', booking_id=booking.id) }}" class="btn btn-primary">View Details</a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        <div class="no-bookings">
+            <p>You haven't made any bookings yet.</p>
+            <a href="{{ url_for('photographer.list_photographers') }}" class="btn btn-primary">Browse Photographers</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 60px 0;">
+    <div class="vintage-card" style="max-width: 600px; margin: 0 auto;">
+        <h1 style="text-align: center;">Contact Us</h1>
+        
+        <form method="POST" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <input type="text" id="subject" name="subject" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" class="form-control" rows="6" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+        </form>
+
+        <div style="margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--secondary-color);">
+            <h3>Other Ways to Reach Us</h3>
+            <p><strong>Email:</strong> <a href="mailto:info@capturemoments.com">info@capturemoments.com</a></p>
+            <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+            <p><strong>Hours:</strong> Monday - Friday, 9AM - 5PM EST</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

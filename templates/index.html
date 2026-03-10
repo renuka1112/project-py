@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}CaptureMoments - Home{% endblock %}
+
+{% block content %}
+<div class="hero vintage-hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Capture Your Memories</h1>
+        <p class="hero-subtitle">Book professional photographers for your special moments</p>
+        <a href="{{ url_for('photographer.list_photographers') }}" class="btn btn-primary btn-lg">Browse Photographers</a>
+    </div>
+</div>
+
+<section class="section features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose CaptureMoments?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📷</div>
+                <h3>Professional Photographers</h3>
+                <p>Connect with experienced photographers specialized in your event type.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📅</div>
+                <h3>Easy Booking</h3>
+                <p>Simple and streamlined booking process to reserve your photographer.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Transparent Pricing</h3>
+                <p>Clear pricing packages with no hidden fees.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⭐</div>
+                <h3>Rated & Reviewed</h3>
+                <p>Read reviews and ratings from other clients.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section how-it-works-section vintage-light">
+    <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Browse Photographers</h3>
+                <p>Search and filter photographers by specialization and availability.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>View Packages</h3>
+                <p>Check available packages and pricing for each photographer.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Book Your Event</h3>
+                <p>Submit a booking request with your event details.</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Get Confirmed</h3>
+                <p>Photographer confirms and finalizes your booking.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if current_user.is_authenticated and not current_user.is_photographer %}
+<section class="section recommendations-section">
+    <div class="container">
+        <h2 class="section-title">Recommended Photographers</h2>
+        <div class="photographers-grid">
+            {% for photographer in featured_photographers[:6] %}
+                {% include "components/photographer_card.html" %}
+            {% else %}
+                <p>No photographers available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="section cta-section vintage-cta">
+    <div class="container text-center">
+        <h2>Ready to Book Your Photographer?</h2>
+        {% if not current_user.is_authenticated %}
+            <p>Join CaptureMoments today and find the perfect photographer for your event.</p>
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary btn-lg">Get Started</a>
+        {% else %}
+            <p>Start exploring our available photographers now.</p>
+            <a href="{{ url_for('photographer.list_photographers') }}" class="btn btn-primary btn-lg">Browse Now</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

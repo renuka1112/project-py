@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Settings - CaptureMoments{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 40px 0;">
+    <div class="settings-card vintage-card">
+        <h1>Account Settings</h1>
+
+        <form method="POST" class="settings-form">
+            <div class="form-group">
+                <label for="first_name">First Name</label>
+                <input type="text" id="first_name" name="first_name" class="form-control" 
+                       value="{{ current_user.first_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="last_name" name="last_name" class="form-control" 
+                       value="{{ current_user.last_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" 
+                       value="{{ current_user.phone or '' }}">
+            </div>
+
+            <div class="form-info">
+                <p><strong>Email:</strong> {{ current_user.email }}</p>
+                <p><strong>Username:</strong> {{ current_user.username }}</p>
+                <p><strong>Account Type:</strong> {{ 'Photographer' if current_user.is_photographer else 'Client' }}</p>
+                <p><strong>Member Since:</strong> {{ current_user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Update Settings</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
